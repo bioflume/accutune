@@ -20,7 +20,7 @@ keywords:
   - discretisation error
 preferred-citation:
   type: article
-  title: "AccuTune: choosing the numerical parameters of a black-box solver for a target accuracy in one observable"
+  title: "Automated accuracy-driven parameter optimisation for scientific simulations"
   authors:
     - family-names: "Kabacaoğlu"
       given-names: "Gökberk"
