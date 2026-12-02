@@ -49,7 +49,7 @@ for N, col, ms in [(16, C[1], 4.2), (64, C[0], 3.0)]:
                color=col, markeredgecolor="white", markeredgewidth=0.4,
                label=f"$N={N}$")
 ax[0].set(xlabel="$x$", ylabel="$u$", xlim=(0, 2 * np.pi))
-ax[0].set_title("(a) L2: Burgers, 1D", loc="left")
+ax[0].set_title("(a) Burgers, 1D", loc="left")
 ax[0].set_xticks([0, np.pi, 2 * np.pi]); ax[0].set_xticklabels(["0", r"$\pi$", r"$2\pi$"])
 ax[0].legend(frameon=False, fontsize=7.5, loc="lower left")
 
@@ -62,7 +62,7 @@ U = b2.u_ex(X, Y, b2.T)
 im = ax[1].pcolormesh(X, Y, U, cmap="RdBu_r", shading="auto",
                       vmin=-abs(U).max(), vmax=abs(U).max(), rasterized=True)
 ax[1].set(xlabel="$x$", ylabel="$y$", aspect="equal")
-ax[1].set_title("(b) L3: Burgers, 2D", loc="left")
+ax[1].set_title("(b) Burgers, 2D", loc="left")
 plt.colorbar(im, ax=ax[1], fraction=0.046, pad=0.03).ax.tick_params(labelsize=7)
 
 # L4: reaction-diffusion inhibitor field
@@ -70,7 +70,7 @@ rd = ReactionDiffusion2D()
 V = rd.v_ex(X, Y, rd.T)
 im2 = ax[2].pcolormesh(X, Y, V, cmap="viridis", shading="auto", rasterized=True)
 ax[2].set(xlabel="$x$", ylabel="$y$", aspect="equal")
-ax[2].set_title("(c) L4: Gray–Scott, $v$", loc="left")
+ax[2].set_title("(c) Gray–Scott, $v$", loc="left")
 plt.colorbar(im2, ax=ax[2], fraction=0.046, pad=0.03).ax.tick_params(labelsize=7)
 
 for a in (ax[1], ax[2]):
@@ -85,7 +85,7 @@ im3 = ax[3].contourf(XC, YC, PS, levels=14, cmap="Blues_r")
 ex = cv.exact_observables()
 ax[3].plot([0.5], [ex["y_min"]], "x", color=C[1], ms=6, mew=1.4)
 ax[3].set(xlabel="$x$", ylabel="$y$", aspect="equal")
-ax[3].set_title(r"(d) L5: cavity, $\psi$", loc="left")
+ax[3].set_title(r"(d) Boundary-layer cavity, $\psi$", loc="left")
 plt.colorbar(im3, ax=ax[3], fraction=0.046, pad=0.03).ax.tick_params(labelsize=7)
 fig.subplots_adjust(wspace=0.6)
 fig.savefig(OUT + "fig0_problems.pdf")

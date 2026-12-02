@@ -37,7 +37,7 @@ def main():
     y = np.arange(len(tests))
     labels = [f"{LAB[o]} {TG[t]}" for o, t in tests]
 
-    use_style()
+    use_style(family="serif")
     fig, (ax1, ax2) = figure_grid(1, 2, width=89 * MM, ratio=0.82, sharey=True)
 
     c1 = [coverage(a1[(a1.ob == o) & (a1.target == t)]) for o, t in tests]
@@ -78,12 +78,12 @@ def main():
     from matplotlib.patches import Patch
     handles = [Line2D([], [], ls="none", marker="o", ms=4, color=PALETTE["orange"], label="(a) same runs"),
                Line2D([], [], ls="none", marker="s", ms=4, mfc="white", mec=PALETTE["orange"], label="(a) matched budget"),
-               Patch(color=PALETTE["blue"], label="errbudget met"),
+               Patch(color=PALETTE["blue"], label="AccuTune met"),
                Patch(color=PALETTE["orange"], label="PRE met"),
                Patch(color=PALETTE["red"], label="PRE missed"), Patch(color="#BBBBBB", label="PRE declined")]
     fig.legend(handles=handles, loc="outside lower center", ncol=3, fontsize=6, handlelength=1.0,
                columnspacing=0.8, handletextpad=0.3)
-    panel_labels([ax1, ax2])
+    panel_labels([ax1, ax2], weight="normal")
     save(fig, os.path.join(HERE, "figures", "fig_sup_pre"), formats=("pdf",))
 
 
