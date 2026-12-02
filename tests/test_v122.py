@@ -1,4 +1,4 @@
-"""Engine 1.2.2 and errbudget 2.1: one test per correction (CHANGELOG.md), and tests for
+"""Engine 1.2.2 and AccuTune 2.1: one test per correction (CHANGELOG.md), and tests for
 behaviours that planted faults showed no other test checked.
 
 Written by a coding agent; reviewed and accepted by the author on 27 November 2026, and
@@ -13,11 +13,11 @@ import sys
 import numpy as np
 import pytest
 
-from errbudget import (LocalBudget, Parameter, RunFailed, V121, V122, full_configuration,
+from accutune import (LocalBudget, Parameter, RunFailed, V121, V122, full_configuration,
                        run_protocol, tune)
-from errbudget import api as api_module
-from errbudget.jobfile import JobSpec, load_job
-from errbudget.runner import CommandSolver, JobError, extract_number, prepare_run_dir
+from accutune import api as api_module
+from accutune.jobfile import JobSpec, load_job
+from accutune.runner import CommandSolver, JobError, extract_number, prepare_run_dir
 
 DISC, NEST = "discretisation", "nested-solver"
 
@@ -205,7 +205,7 @@ def test_unconverged_runs_are_failed_by_default():
 
 
 def test_markdown_shows_values_in_full_and_terminal_shows_frozen():
-    from errbudget import TuneResult
+    from accutune import TuneResult
     r = TuneResult(settings={"a": 1.2345678}, certified=True, error_estimate=1e-4,
                    target=1e-3, observable="q", limiting=None, budget_shares={}, wasted=[],
                    frozen=["b"], violations=[], runs_used=3, calibration_cost=3.0,

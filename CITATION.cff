@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "If you use errbudget, please cite the article and the software release below."
-title: "errbudget: choosing the numerical parameters of a black-box solver for a target accuracy in one observable"
+message: "If you use AccuTune, please cite the article and the software release below."
+title: "AccuTune: Automated accuracy-driven parameter optimisation for scientific simulations"
 type: software
-version: 2.1.0
-date-released: "2026-11-27"
+version: 2.2.0
+date-released: "2026-12-03"
 doi: "10.5281/zenodo.24608267"         # Zenodo concept DOI: every release of this repository
 license: MIT
-repository-code: "https://github.com/bioflume/err-budget"
+repository-code: "https://github.com/bioflume/accutune"
 authors:
   - family-names: "Kabacaoğlu"
     given-names: "Gökberk"
@@ -14,13 +14,13 @@ authors:
     affiliation: "Department of Computer Science, Durham University"
 keywords:
   - solution verification
-  - error budget
+  - accuracy-driven parameter optimisation
   - solver tolerances
   - numerical parameter selection
   - discretisation error
 preferred-citation:
   type: article
-  title: "errbudget: choosing the numerical parameters of a black-box solver for a target accuracy in one observable"
+  title: "AccuTune: choosing the numerical parameters of a black-box solver for a target accuracy in one observable"
   authors:
     - family-names: "Kabacaoğlu"
       given-names: "Gökberk"

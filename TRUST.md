@@ -1,4 +1,4 @@
-# Evidence for trusting errbudget
+# Evidence for trusting AccuTune
 
 An AI coding agent wrote most of this repository (`AI_USE.md`). This file lists the evidence
 that a reader can check without trusting the author or the agent, and what that evidence
@@ -6,8 +6,8 @@ found. It follows the rules of the UKRI project "Trustworthy Agentic Workflows i
 Scientific Computing": the author owns the requirements and the acceptance tests, the checks
 sit outside the agent's control, and failures are reported as findings.
 
-Status: 27 November 2026, branch `main`, errbudget 2.1.0 (release), engine 1.2.2. The article
-describes engine 1.2.1; the configuration `v1.2.1` (`errbudget.V121`) runs it unchanged
+Status: 27 November 2026, branch `main`, AccuTune 2.1.0 (release), engine 1.2.2. The article
+describes engine 1.2.1; the configuration `v1.2.1` (`accutune.V121`) runs it unchanged
 (below). The branch `paper` holds the article's own record and its `TRUST.md`.
 
 ## What a reader can run
@@ -16,7 +16,7 @@ describes engine 1.2.1; the configuration `v1.2.1` (`errbudget.V121`) runs it un
 |---|---|---|
 | Acceptance and interface tests | `pytest -q` | 114 passed |
 | Human-owned files unchanged | `python tools/check_protected.py` | no difference from `PROTECTED.sha256` |
-| The command-line example | `cd examples/04_command_line && errbudget check job.yaml && errbudget run job.yaml --quiet` | runs to the end |
+| The command-line example | `cd examples/04_command_line && accutune check job.yaml && accutune run job.yaml --quiet` | runs to the end |
 
 CI runs all three on every push. `tests/test_v122.py` (39 of the 114 tests) was written by
 the agent for engine 1.2.2; the author reviewed and accepted it on 27 November 2026, and it
@@ -155,7 +155,7 @@ The full reports are kept with the hidden checks.
 
 ## Code quality
 
-Ruff (rules E, F, B, C90) and Radon on `src/errbudget/`, 2.0.0 → 2.1.0:
+Ruff (rules E, F, B, C90) and Radon on `src/accutune/`, 2.0.0 → 2.1.0:
 
 - **Complexity.** Cyclomatic complexity of the largest functions:
   - `JobSpec.from_dict` 112 → 142;

@@ -1,6 +1,6 @@
 """On a solver whose error we impose, the measurement must recover it."""
 import numpy as np
-from errbudget import LocalBudget
+from accutune import LocalBudget
 
 
 def make_synthetic(c=(1.0, -0.6, 0.25), p=(2.0, 1.0, 1.0), q=(1.0, 1.0, 0.0),

@@ -2,8 +2,8 @@
 
 These are starting points, not finished cases: the parameter lists, the output patterns
 and the file layouts are the ones the article used for the same codes (the branch `paper`,
-<https://github.com/bioflume/err-budget/tree/paper>, has the complete drivers). Adapt the command,
-the template files and the observable to your case, then `errbudget check job.yaml`.
+<https://github.com/bioflume/accutune/tree/paper>, has the complete drivers). Adapt the command,
+the template files and the observable to your case, then `accutune check job.yaml`.
 
 The pattern is always the same: a `template_dir` holding the case with `{{placeholders}}`
 in its input files, a `command` that runs the code inside the run directory, an
@@ -217,11 +217,11 @@ comparable.
 
 ## Checking a recipe
 
-1. `errbudget check job.yaml` runs the starting setting once and prints the number it read and
+1. `accutune check job.yaml` runs the starting setting once and prints the number it read and
    the cost. If it prints `FAILED`, look at `stdout.txt` and `stderr.txt` in the run
    directory it names: the command, the placeholders and the pattern are almost always the
    problem, and the fix takes a minute.
 2. Make the coarsest and the finest value of each parameter run once by hand (edit `start`
-   and run `errbudget check`), so that you know the candidate lists are feasible.
-3. `errbudget run job.yaml`. The first lines show the runs as they happen; an interrupted
+   and run `accutune check`), so that you know the candidate lists are feasible.
+3. `accutune run job.yaml`. The first lines show the runs as they happen; an interrupted
    tuning resumes with the same command.

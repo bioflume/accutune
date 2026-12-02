@@ -1,13 +1,13 @@
 """Job files: a tuning described in YAML, JSON or TOML instead of Python.
 
-    errbudget init             # writes an annotated job file to start from
-    errbudget check job.yaml   # validates it and runs your starting setting once
-    errbudget run job.yaml     # tunes, prints the report, writes the result files
+    accutune init             # writes an annotated job file to start from
+    accutune check job.yaml   # validates it and runs your starting setting once
+    accutune run job.yaml     # tunes, prints the report, writes the result files
 
 A job file says what to run (`command`), which
 parameters to tune (`parameters`, each with its kind and candidate values), what to
 read from the output (`observable`) and how accurate it has to be (`target`).  The
-reference is in docs/job-files.md; `errbudget init` writes one with every field explained.
+reference is in docs/job-files.md; `accutune init` writes one with every field explained.
 """
 from __future__ import annotations
 
@@ -60,11 +60,11 @@ class JobSpec:
     target: float
     observable: dict                      # {"name", "source", "path", "parse", "regex"/"key"/"column", ...}
     command: str | None = None
-    name: str = "errbudget job"
+    name: str = "AccuTune job"
     relative: bool = False
     start: dict = field(default_factory=dict)
     options: dict = field(default_factory=dict)
-    workdir: str = "errbudget_runs"
+    workdir: str = "accutune_runs"
     template_dir: str | None = None
     files: dict = field(default_factory=dict)
     render_files: list | None = None
@@ -73,7 +73,7 @@ class JobSpec:
     keep_runs: bool = True
     cost: dict | None = None
     failure: dict = field(default_factory=dict)
-    output: str = "errbudget_result"
+    output: str = "accutune_result"
     base_dir: str = "."
     source_path: str | None = None
 
@@ -300,12 +300,12 @@ class JobSpec:
         if errors:
             raise JobError("the job file cannot be used as written:\n  - " + "\n  - ".join(errors))
 
-        workdir = d.get("workdir", "errbudget_runs")
+        workdir = d.get("workdir", "accutune_runs")
         workdir = workdir if os.path.isabs(workdir) else os.path.join(base_dir, workdir)
-        output = d.get("output", "errbudget_result")
+        output = d.get("output", "accutune_result")
         output = output if os.path.isabs(output) else os.path.join(base_dir, output)
         job = cls(parameters=params, target=float(target), observable=obs, command=command,
-                  name=str(d.get("name", "errbudget job")),
+                  name=str(d.get("name", "AccuTune job")),
                   relative=bool(d.get("relative", False)), start=start, options=options,
                   workdir=workdir, template_dir=tdir, files=files,
                   render_files=d.get("render_files"), env=dict(d.get("env") or {}),
@@ -481,11 +481,11 @@ def check_job(job: JobSpec, log: Callable[[str], None] = print, run: bool = True
         f"{'' if out.get('converged', True) else '   (reported as not converged)'}")
     if job.relative:
         log(f"relative target {job.target:g} means an absolute error of {job.target * abs(out[name]):.3g}")
-    log("the job file works; next:  errbudget run " + (job.source_path or "job.yaml"))
+    log("the job file works; next:  accutune run " + (job.source_path or "job.yaml"))
     return True
 
 
-TEMPLATE_YAML = '''# errbudget job file -- edit the five numbered parts, then:  errbudget check {fname}  and  errbudget run {fname}
+TEMPLATE_YAML = '''# AccuTune job file -- edit the five numbered parts, then:  accutune check {fname}  and  accutune run {fname}
 name: my simulation
 
 # 1. The command that runs ONE simulation.  {{{{name}}}} is replaced by a parameter value.
@@ -557,15 +557,15 @@ options:
   #   - {{steps: 1600, tol: 1e-12, refresh: 1}}    # round-off floor; targets near it are
   #   - {{steps: 3200, tol: 1e-12, refresh: 1}}    # declined instead of searched for
 
-workdir: errbudget_runs        # one directory per run, plus runs.jsonl (the log; a stopped
+workdir: accutune_runs        # one directory per run, plus runs.jsonl (the log; a stopped
                                # tuning resumes from it)
-output: errbudget_result       # writes errbudget_result.json and errbudget_result.md
+output: accutune_result       # writes accutune_result.json and accutune_result.md
 timeout: 3600                  # seconds per run
 keep_runs: true
 '''
 
 
-def init_job(path: str = "errbudget.yaml", overwrite: bool = False) -> str:
+def init_job(path: str = "accutune.yaml", overwrite: bool = False) -> str:
     """Write an annotated job file; returns the path."""
     if os.path.exists(path) and not overwrite:
         raise JobError(f"{path} exists; choose another name or pass --force")

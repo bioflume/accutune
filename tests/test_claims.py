@@ -11,7 +11,7 @@ import math
 import numpy as np
 import pytest
 
-from errbudget._core import LocalBudget, run_protocol
+from accutune._core import LocalBudget, run_protocol
 
 
 # --------------------------------------------------------------- fixtures --
@@ -166,7 +166,7 @@ def test_misdeclared_cost_only_is_reported():
 def test_stabilised_exact_solution_agrees_where_the_spectral_route_is_valid():
     """Claim: the log-space Cole-Hopf evaluation reproduces the spectral one
     at moderate viscosity, and is finite where the spectral one is not."""
-    from errbudget.problems import Burgers1D
+    from accutune.problems import Burgers1D
 
     def spectral(nu, Nf=1 << 15):
         x = 2 * np.pi * np.arange(Nf) / Nf

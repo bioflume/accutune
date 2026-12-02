@@ -6,7 +6,7 @@ accurate you need it.  You get back a setting, an error estimate, and a statemen
 of whether the target was met -- plus, importantly, which parameters are being
 refined for nothing.
 
-    from errbudget import Parameter, tune
+    from accutune import Parameter, tune
 
     def run(N, dt, rtol):
         ...                      # your solver
@@ -180,7 +180,7 @@ class TuneResult:
     def __str__(self):
         w = 74
         L = ["=" * w,
-             f"errbudget: recommendation for '{self.observable}'",
+             f"AccuTune: recommendation for '{self.observable}'",
              "=" * w]
         if self.certified:
             L.append(f"  Target {self.target:.3g} MET. Estimated error "
@@ -241,7 +241,7 @@ class TuneResult:
                 return clean(v.tolist())
             return v
         d = {k: clean(getattr(self, k)) for k in self.__dataclass_fields__}
-        d["errbudget_version"] = __import__("errbudget").__version__
+        d["accutune_version"] = __import__("accutune").__version__
         return d
 
     @classmethod
@@ -312,7 +312,7 @@ def tune(solver: Callable, params: Sequence[Parameter], target: float,
         reports that it did not converge, by returning a dict with
         ``"converged": False`` or by raising ``RunFailed``.  Set True to use such
         runs as answers (the behaviour of version 1.1).
-    configuration : the engine's rules, by name: "v1.2.2" (default; ``errbudget.V122``),
+    configuration : the engine's rules, by name: "v1.2.2" (default; ``accutune.V122``),
         "v1.2.1" (the article's program, ``V121``), "v1.2" or "v1.1".
     The remaining keyword arguments override single options of that configuration
     (they are added to it, not used instead of it: to run version 1.2, pass

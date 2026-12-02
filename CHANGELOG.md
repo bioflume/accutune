@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.2.0 — Renamed errbudget → AccuTune (3 December 2026)
+
+Renamed errbudget → AccuTune (package and command `accutune`); no change to the engine or
+results.
+
+- `pip install accutune`, `import accutune` and the command `accutune` (also
+  `python -m accutune`) replace `errbudget`; there is no alias for the old name.
+- Defaults that carried the old name: `accutune init` writes `accutune.yaml`; runs go to
+  `accutune_runs` and the results to `accutune_result.json` and `.md`; a saved result
+  records `accutune_version`. A job file that sets `workdir` and `output` is unaffected.
+- Repository <https://github.com/bioflume/accutune>, documentation
+  <https://bioflume.github.io/accutune/>. The DOI 10.5281/zenodo.24608267 is unchanged.
+
 ## 2.1.0 — engine 1.2.2 (27 November 2026)
 
 Engine 1.2.2 corrects three rules of 1.2.1 that an independent review found (`TRUST.md`),

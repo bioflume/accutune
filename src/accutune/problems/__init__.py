@@ -4,7 +4,7 @@
 `(observables, cost, wall, info)`: a dict of observables, a deterministic work
 count, the wall-clock time in seconds, and a dict of diagnostics whose
 `"converged"` is False if a Newton or GMRES solve missed its tolerance;
-`exact_observables()` gives the exact values.  `errbudget.tune` calls a solver
+`exact_observables()` gives the exact values.  `accutune.tune` calls a solver
 with keywords, so wrap `run` in a function that returns `(observables, cost)`.
 """
 from .burgers1d import Burgers1D

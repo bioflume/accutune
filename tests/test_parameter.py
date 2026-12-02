@@ -1,5 +1,5 @@
 import pytest
-from errbudget import Parameter
+from accutune import Parameter
 
 def test_ordering_inferred_for_counts_and_tolerances():
     assert Parameter("N", [32, 64, 128]).h[0] > Parameter("N", [32, 64, 128]).h[-1]

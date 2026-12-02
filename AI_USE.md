@@ -16,7 +16,7 @@ direction; the agent is not an author and carries no responsibility.
   1.2.2 in ten commits that carry the line; the author copied their result into this
   repository as one commit, 3b57805 ("Release version updated", 27 November 2026), which
   does not carry it. Every later commit made by the agent does.
-- **The engine.** `src/errbudget/_core.py` is engine 1.2.2. Its configuration `v1.2.1` runs
+- **The engine.** `src/accutune/_core.py` is engine 1.2.2. Its configuration `v1.2.1` runs
   the engine that produced the article's results on the branch `paper`, search for search
   (`TRUST.md`). The corrections of 1.2.2 were made at the author's request of
   27 November 2026, after an independent review.

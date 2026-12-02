@@ -1,10 +1,10 @@
 {
   "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
-  "name": "errbudget",
-  "version": "2.1.0",
-  "description": "errbudget 2.1: choose a black-box solver's mesh, time step and tolerances for a target accuracy, with a per-parameter error budget; Python interface and command-line tool. Engine 1.2.2; the configuration v1.2.1 runs the engine the article describes.",
-  "codeRepository": "https://github.com/bioflume/err-budget",
+  "name": "AccuTune",
+  "version": "2.2.0",
+  "description": "AccuTune: Automated accuracy-driven parameter optimisation for scientific simulations. AccuTune 2.2 chooses a black-box solver's mesh, time step and tolerances for a target accuracy; Python interface and command-line tool. Engine 1.2.2; the configuration v1.2.1 runs the engine the article describes.",
+  "codeRepository": "https://github.com/bioflume/accutune",
   "license": "https://spdx.org/licenses/MIT",
   "programmingLanguage": "Python",
   "runtimePlatform": "Python 3.9 or later",
@@ -26,7 +26,7 @@
   ],
   "keywords": [
     "solution verification",
-    "error budget",
+    "accuracy-driven parameter optimisation",
     "solver tolerances",
     "numerical parameter selection",
     "discretisation error"
@@ -39,6 +39,6 @@
       "description": "AI coding agent that wrote most of the code under the author's direction; see AI_USE.md"
     }
   ],
-  "dateModified": "2026-11-27",
+  "dateModified": "2026-12-03",
   "identifier": "https://doi.org/10.5281/zenodo.24608267"
 }

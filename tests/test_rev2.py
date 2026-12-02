@@ -4,7 +4,7 @@ import itertools
 import numpy as np
 import pytest
 
-from errbudget import Parameter, measure_floor, run_protocol, tune
+from accutune import Parameter, measure_floor, run_protocol, tune
 
 
 def _sep(ladders, p=(2.0, 1.0)):

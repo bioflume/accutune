@@ -15,7 +15,7 @@ not edit `PROTECTED`, `PROTECTED.sha256`, `tools/check_protected.py`, `AGENTS.md
 `AI_USE.md`, `TRUST.md`, `.github/CODEOWNERS` or `.github/workflows/`. CI fails when a protected file
 differs from `PROTECTED.sha256`, and only the author updates that manifest.
 
-- The engine `src/errbudget/_core.py` is engine 1.2.2. Its configuration `V121` must keep
+- The engine `src/accutune/_core.py` is engine 1.2.2. Its configuration `V121` must keep
   reproducing the article's engine 1.2.1 run for run: every correction is an option that
   `V121` leaves off (CONTRIBUTING.md, "The engine rule"). Its hash is in `PROTECTED.sha256`,
   so a change to it needs the author's approval.
@@ -45,8 +45,8 @@ New tests you write go in a new file that the author reviews and, if accepted, a
 
 - Write what an experienced research software engineer would keep after review: every line
   has a job.
-- The package is `src/errbudget/`: `api.py` (`tune`, `Parameter`), `jobfile.py` and
-  `runner.py` (job files and runs of a command), `cli.py` (`errbudget init/check/run`),
+- The package is `src/accutune/`: `api.py` (`tune`, `Parameter`), `jobfile.py` and
+  `runner.py` (job files and runs of a command), `cli.py` (`accutune init/check/run`),
   `report.py`, `problems/` (the test problems). Examples in `examples/` import the package;
   they never edit `sys.path` or copy code.
 - Validate input where it enters (`Parameter`, job files, the command line) with a clear

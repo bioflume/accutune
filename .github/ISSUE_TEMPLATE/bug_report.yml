@@ -1,5 +1,5 @@
 name: Bug report
-description: errbudget crashed, gave a wrong answer, or did not do what its documentation says.
+description: AccuTune crashed, gave a wrong answer, or did not do what its documentation says.
 labels: ["bug"]
 body:
   - type: markdown
@@ -7,14 +7,14 @@ body:
       value: |
         Thank you for reporting a problem. A small case that shows it is the most useful thing you can send.
 
-        A result that declines to certify a setting is not necessarily a bug: errbudget declines when it cannot bound a parameter's error, and the report says which parameter (see the [documentation](https://bioflume.github.io/err-budget/)). Please report a security problem privately instead, as the [security policy](https://github.com/bioflume/err-budget/security/policy) describes.
+        A result that declines to certify a setting is not necessarily a bug: AccuTune declines when it cannot bound a parameter's error, and the report says which parameter (see the [documentation](https://bioflume.github.io/accutune/)). Please report a security problem privately instead, as the [security policy](https://github.com/bioflume/accutune/security/policy) describes.
   - type: textarea
     id: what-you-ran
     attributes:
       label: What you ran
       description: >-
-        The job file, or the Python code that calls errbudget, and the command you ran.
-        If your solver cannot be shared, say what it is and how errbudget calls it.
+        The job file, or the Python code that calls AccuTune, and the command you ran.
+        If your solver cannot be shared, say what it is and how AccuTune calls it.
         The text is shown exactly as you paste it.
       placeholder: |
         # job.yaml
@@ -22,7 +22,7 @@ body:
         ...
 
         # the command
-        errbudget run job.yaml
+        accutune run job.yaml
       render: text
     validations:
       required: true
@@ -31,10 +31,10 @@ body:
     attributes:
       label: What happened
       description: >-
-        What errbudget printed or did. Paste the output or the error message in full,
+        What AccuTune printed or did. Paste the output or the error message in full,
         including any traceback, between two lines of three backticks (```` ``` ````) so
         that it is shown exactly as printed. For a tuning, the output of
-        `errbudget runs job.yaml` (what each run gave) helps too.
+        `accutune runs job.yaml` (what each run gave) helps too.
     validations:
       required: true
   - type: textarea
@@ -49,9 +49,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: errbudget version
-      description: Run `errbudget version` (or `python -m errbudget version`) and paste what it prints.
-      placeholder: errbudget 2.1.0 (engine 1.2.2; the article describes engine 1.2.1, configuration v1.2.1)
+      label: AccuTune version
+      description: Run `accutune version` (or `python -m accutune version`) and paste what it prints.
+      placeholder: accutune 2.2.0 (engine 1.2.2; the article describes engine 1.2.1, configuration v1.2.1)
     validations:
       required: true
   - type: input

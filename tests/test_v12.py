@@ -3,7 +3,7 @@ import itertools
 
 import numpy as np
 
-from errbudget import Parameter, RunFailed, V11, V12, run_protocol, tune
+from accutune import Parameter, RunFailed, V11, V12, run_protocol, tune
 
 KINDS2 = ["discretisation", "discretisation"]
 
@@ -104,6 +104,6 @@ def test_failed_finer_run_uses_the_order_up_to_the_setting():
 def test_v121_includes_small_resolved_changes_in_the_joint_check():
     # the frozen 1.2 skips the joint check when every one-step change is below three
     # times the resolution; 1.2.1 includes changes above the resolution itself
-    from errbudget import V121
+    from accutune import V121
     assert V12.get("joint_res", 3.0) == 3.0 and V121["joint_res"] == 1.0
     assert {k: v for k, v in V121.items() if k != "joint_res"} == V12

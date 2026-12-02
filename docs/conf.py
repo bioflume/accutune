@@ -1,4 +1,4 @@
-# Configuration of the errbudget documentation (Sphinx, MyST-Parser, Furo).
+# Configuration of the AccuTune documentation (Sphinx, MyST-Parser, Furo).
 #
 # From the repository root:
 #     pip install -r docs/requirements.txt
@@ -9,16 +9,16 @@ from pathlib import Path
 
 # -- Project -------------------------------------------------------------------
 
-project = "errbudget"
-author = "the errbudget authors"
-copyright = "2026, the errbudget authors"
+project = "AccuTune"
+author = "the AccuTune authors"
+copyright = "2026, the AccuTune authors"
 
 
 def _version_from_pyproject():
     """Return the version in the [project] table of ../pyproject.toml.
 
     It is read with a regular expression, not with tomllib (Python 3.11+) or by
-    importing errbudget, so that the documentation builds on Python 3.10 without
+    importing accutune, so that the documentation builds on Python 3.10 without
     the package installed.
     """
     text = (Path(__file__).resolve().parent.parent / "pyproject.toml").read_text(encoding="utf-8")
@@ -50,13 +50,13 @@ myst_heading_anchors = 3
 # -- HTML output ---------------------------------------------------------------
 
 html_theme = "furo"
-html_title = "errbudget"
+html_title = "AccuTune"
 html_static_path = ["assets"]
-html_favicon = "assets/errbudget-tile-32.png"
+html_favicon = "assets/accutune-tile-32.png"
 html_theme_options = {
     # File names relative to html_static_path, i.e. in docs/assets/.
-    "light_logo": "errbudget-logo.svg",
-    "dark_logo": "errbudget-logo-dark.svg",
+    "light_logo": "accutune-logo.svg",
+    "dark_logo": "accutune-logo-dark.svg",
     # The logo carries the name.
     "sidebar_hide_name": True,
 }

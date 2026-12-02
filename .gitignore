@@ -6,10 +6,10 @@ __pycache__/
 build/
 dist/
 docs/_build/
-errbudget_runs/
-errbudget_result.json
-errbudget_result.md
-examples/**/errbudget_runs/
+accutune_runs/
+accutune_result.json
+accutune_result.md
+examples/**/accutune_runs/
 
 # macOS folder metadata
 .DS_Store

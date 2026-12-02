@@ -1,11 +1,11 @@
 name: Feature request
-description: Suggest something errbudget should do, or do differently.
+description: Suggest something AccuTune should do, or do differently.
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        A change to the engine (`src/errbudget/_core.py`) changes results that the article reports, so it follows the [engine rule](https://github.com/bioflume/err-budget/blob/main/CONTRIBUTING.md#the-engine-rule). A feature in the tooling around it (the command, job files, the runner, the report) does not need this.
+        A change to the engine (`src/accutune/_core.py`) changes results that the article reports, so it follows the [engine rule](https://github.com/bioflume/accutune/blob/main/CONTRIBUTING.md#the-engine-rule). A feature in the tooling around it (the command, job files, the runner, the report) does not need this.
   - type: textarea
     id: problem
     attributes:
@@ -20,7 +20,7 @@ body:
     attributes:
       label: Proposal
       description: >-
-        What errbudget could do about it, for example a new option, a job-file field or a
+        What AccuTune could do about it, for example a new option, a job-file field or a
         change to the report.
     validations:
       required: true

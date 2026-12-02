@@ -6,11 +6,11 @@ import textwrap
 
 import pytest
 
-from errbudget import load_job, run_job, JobSpec
-from errbudget.jobfile import check_job
-from errbudget.runner import (CommandSolver, JobError, RunFailed, extract_number, render,
+from accutune import load_job, run_job, JobSpec
+from accutune.jobfile import check_job
+from accutune.runner import (CommandSolver, JobError, RunFailed, extract_number, render,
                           format_value)
-from errbudget.cli import main
+from accutune.cli import main
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXAMPLE = os.path.join(HERE, "..", "examples", "04_command_line")
@@ -216,7 +216,7 @@ def test_run_job_end_to_end_and_resume(tmp_path):
 
 
 def test_result_round_trip(tmp_path):
-    from errbudget import TuneResult
+    from accutune import TuneResult
     job = _job(tmp_path, output="res")
     r = run_job(job, log=None)
     back = TuneResult.load(str(tmp_path / "res.json"))
@@ -242,9 +242,9 @@ def test_cli_init_check_run_report(tmp_path, capsys, monkeypatch):
     assert "u_final = 0.54030" in out and "the job file works" in out
     assert main(["run", "job.yaml", "--quiet"]) == 0
     out = capsys.readouterr().out
-    assert "Target 0.0001 MET" in out and os.path.exists("errbudget_result.json")
-    assert main(["report", "errbudget_result.json"]) == 0
-    assert main(["report", "errbudget_result.json", "--markdown"]) == 0
+    assert "Target 0.0001 MET" in out and os.path.exists("accutune_result.json")
+    assert main(["report", "accutune_result.json"]) == 0
+    assert main(["report", "accutune_result.json", "--markdown"]) == 0
     assert main(["runs", "job.yaml", "--last", "3"]) == 0
     assert "steps" in capsys.readouterr().out
     assert main(["version"]) == 0
@@ -283,7 +283,7 @@ def test_changed_job_file_does_not_reuse_old_runs(tmp_path):
     # run ids keep counting across versions and with --fresh
     s3 = CommandSolver(job2, log=None, fresh=True)
     s3(n=1)
-    ids = [r["run_id"] for r in __import__("errbudget.runner", fromlist=["_read_log"])._read_log(s.log_path)]
+    ids = [r["run_id"] for r in __import__("accutune.runner", fromlist=["_read_log"])._read_log(s.log_path)]
     assert ids == ["0001", "0002", "0003"]
 
 
@@ -366,7 +366,7 @@ def test_output_directory_is_created_and_log_table_survives_a_truncated_line(tmp
     assert os.path.exists(str(tmp_path / "results" / "deep" / "out.json")) and r.certified
     with open(os.path.join(job.workdir, "runs.jsonl"), "a") as f:
         f.write('{"run_id": "9999", "params": {"n": 1')          # a line cut off mid-write
-    from errbudget.report import run_table
+    from accutune.report import run_table
     assert "9999" not in run_table(os.path.join(job.workdir, "runs.jsonl"))
     s = CommandSolver(job, log=None)
     assert len(s.cache) == r.runs_used

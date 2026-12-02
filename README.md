@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/errbudget-logo-dark.svg">
-    <img alt="errbudget" src="docs/assets/errbudget-logo.svg" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/accutune-logo-dark.svg">
+    <img alt="AccuTune" src="docs/assets/accutune-logo.svg" width="360">
   </picture>
 </p>
 
@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/bioflume/err-budget/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/bioflume/err-budget/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://bioflume.github.io/err-budget/"><img alt="Documentation" src="https://img.shields.io/badge/docs-bioflume.github.io%2Ferr--budget-blue"></a>
+  <a href="https://github.com/bioflume/accutune/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/bioflume/accutune/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://bioflume.github.io/accutune/"><img alt="Documentation" src="https://img.shields.io/badge/docs-bioflume.github.io%2Faccutune-blue"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-blue">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://doi.org/10.5281/zenodo.24608267"><img alt="DOI 10.5281/zenodo.24608267" src="https://zenodo.org/badge/DOI/10.5281/zenodo.24608267.svg"></a>
@@ -20,13 +20,13 @@
 
 Given a driver of your solver (a Python function or a shell command), the
 numerical parameters with their candidate values, the observable you want, and how
-accurate you need it, errbudget gives you a setting, an error estimate, and a statement of which
+accurate you need it, AccuTune gives you a setting, an error estimate, and a statement of which
 parameter is limiting the accuracy and refining which ones do not make any changes.
 
 It costs runs proportional to the *number* of parameters. It was tested on OpenFOAM, Quantum ESPRESSO, ABINIT, GROMACS and LAMMPS, driven through their input files, and on test problems with exact solutions; the article reports every miss and its cause.
 
 ```bash
-pip install "errbudget[yaml] @ git+https://github.com/bioflume/err-budget"
+pip install "accutune[yaml] @ git+https://github.com/bioflume/accutune"
 ```
 
 ## How to use it?
@@ -35,9 +35,9 @@ pip install "errbudget[yaml] @ git+https://github.com/bioflume/err-budget"
 own binary, `python my_solver.py`):
 
 ```bash
-errbudget init job.yaml    # writes an annotated job file: edit the command, the parameters, the target
-errbudget check job.yaml   # validates it and runs your starting setting once
-errbudget run job.yaml     # tunes, prints the report, writes errbudget_result.json and .md
+accutune init job.yaml    # writes an annotated job file: edit the command, the parameters, the target
+accutune check job.yaml   # validates it and runs your starting setting once
+accutune run job.yaml     # tunes, prints the report, writes accutune_result.json and .md
 ```
 
 A job file is a page of YAML (or JSON, or TOML). Here is the one from
@@ -64,7 +64,7 @@ LAMMPS, GROMACS and plane-wave DFT codes.
 **From Python**, for a solver you can call as a function:
 
 ```python
-from errbudget import Parameter, tune
+from accutune import Parameter, tune
 
 def solver(steps, inner_tol, inner_max, jac_every):
     ...                                  # your code, untouched
@@ -107,12 +107,12 @@ Each parameter is declared as one of three kinds.
 | `nested-solver` | tolerance or iteration limit of a solver nested inside the outer problem | Newton tolerance, linear-solver relative tolerance, iteration caps, Krylov restart, SCF or constraint tolerance |
 | `cost-only` | changes cost but not the answer, often with an interior cost optimum | preconditioner fill or drop tolerance, how often a Jacobian or preconditioner is refreshed, neighbour-list rebuild frequency |
 
-**Errbudget does not infer your parameters.** We tested inference and it scores
+**AccuTune does not infer your parameters.** We tested inference and it scores
 3–4 out of 8. The issue is structural: a nested-solver parameter that is *masked*,
 currently buried under another parameter's error, is indistinguishable from one that does not do anything at all. In one of our tests even the mesh measured zero influence, because a loose
 Newton tolerance dominated so completely that refining the mesh changed nothing.
 
-**Errbudget falsifies what cannot be inferred.** The only declaration that is unsafe to get
+**AccuTune falsifies what cannot be inferred.** The only declaration that is unsafe to get
 wrong is calling an influential parameter `cost-only`, and that is detected by a sweep: with `screen: true` the preliminary sweep tests every declaration and the report
 lists the ones its measurements contradict. Without the sweep, a parameter declared
 `cost-only` is only moved to a cheaper value when the observable stays the same to within
@@ -149,7 +149,7 @@ margin and a stopping rule that is re-verified at every step. That is stronger t
 ## Failed and unconverged runs
 
 A run whose nested solver stopped at its iteration limit does not give an answer. From Python,
-return `{"drag": cd, "converged": False}` or raise `errbudget.RunFailed`; from a job file, give
+return `{"drag": cd, "converged": False}` or raise `accutune.RunFailed`; from a job file, give
 a pattern that marks it (`failure: {unconverged_if_regex: "did not converge"}`). A non-zero
 exit code is always a failure. Such runs are recorded with their cost but never proposed
 and never fitted. 
@@ -195,7 +195,7 @@ for trusting it does not depend on the author or the agent:
    1.2.2 ([CHANGELOG.md](CHANGELOG.md)).
 6. **The article's program is kept.** The configuration `v1.2.1` reproduces the engine the
    article describes, search for search; the branch
-   [`paper`](https://github.com/bioflume/err-budget/tree/paper) replays every number of the
+   [`paper`](https://github.com/bioflume/accutune/tree/paper) replays every number of the
    article, and its pre-registered held-out tests run a frozen program whose hash CI checks.
 7. **Every commit records the model** that made it, and `CITATION.cff` and `codemeta.json`
    describe the software.
@@ -220,8 +220,8 @@ The documentation is in `docs/`:
 ## Install
 
 ```bash
-pip install "errbudget[yaml] @ git+https://github.com/bioflume/err-budget"   # with YAML job files
-pip install "errbudget @ git+https://github.com/bioflume/err-budget"         # Python API, JSON/TOML job files
+pip install "accutune[yaml] @ git+https://github.com/bioflume/accutune"   # with YAML job files
+pip install "accutune @ git+https://github.com/bioflume/accutune"         # Python API, JSON/TOML job files
 ```
 
 Python 3.9 or later, NumPy and SciPy. From a clone: `pip install -e ".[dev]"` and `pytest`
