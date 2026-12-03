@@ -52,11 +52,11 @@ myst_heading_anchors = 3
 html_theme = "furo"
 html_title = "AccuTune"
 html_static_path = ["assets"]
-html_favicon = "assets/accutune-tile-32.png"
+html_favicon = "assets/accutune-icon-32.png"
 html_theme_options = {
     # File names relative to html_static_path, i.e. in docs/assets/.
-    "light_logo": "accutune-logo.svg",
-    "dark_logo": "accutune-logo-dark.svg",
+    "light_logo": "accutune-logo.png",
+    "dark_logo": "accutune-logo-dark.png",
     # The logo carries the name.
     "sidebar_hide_name": True,
 }

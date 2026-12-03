@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/accutune-logo-dark.svg">
-    <img alt="AccuTune" src="docs/assets/accutune-logo.svg" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/accutune-logo-dark.png">
+    <img alt="AccuTune" src="docs/assets/accutune-logo.png" width="420">
   </picture>
 </p>
 
