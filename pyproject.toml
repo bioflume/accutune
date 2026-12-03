@@ -35,7 +35,7 @@ accutune = "accutune.cli:main"
 
 [project.urls]
 Repository = "https://github.com/bioflume/accutune"
-DOI = "https://doi.org/10.5281/zenodo.24608267"
+DOI = "https://doi.org/10.5281/zenodo.24774214"
 Article = "https://github.com/bioflume/accutune/tree/paper"
 
 [tool.setuptools.packages.find]

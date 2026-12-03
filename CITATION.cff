@@ -4,7 +4,14 @@ title: "AccuTune: Automated accuracy-driven parameter optimisation for scientifi
 type: software
 version: 2.2.0
 date-released: "2026-12-03"
-doi: "10.5281/zenodo.24608267"         # Zenodo concept DOI: every release of this repository
+doi: "10.5281/zenodo.24774214"         # Zenodo record of version 2.2.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24774214"
+    description: "Version 2.2.0"
+  - type: doi
+    value: "10.5281/zenodo.24608267"
+    description: "Concept DOI: every release of this repository"
 license: MIT
 repository-code: "https://github.com/bioflume/accutune"
 authors:
