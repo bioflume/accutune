@@ -53,6 +53,6 @@ changelog
 
 The method and its evaluation are described in an article. The branch `paper` of this
 repository, <https://github.com/bioflume/accutune/tree/paper>, has every script, the stored solver output
-and the cluster jobs. To cite AccuTune, use its DOI,
-[10.5281/zenodo.24608267](https://doi.org/10.5281/zenodo.24608267), or see
+and the cluster jobs. To cite AccuTune 2.2.0, use its DOI,
+[10.5281/zenodo.24774214](https://doi.org/10.5281/zenodo.24774214), or see
 [`CITATION.cff`](https://github.com/bioflume/accutune/blob/main/CITATION.cff).
