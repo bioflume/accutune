@@ -56,8 +56,10 @@ step classify $PY exp17_classify.py
 step transfer $PY exp64_transfer_floor.py
 step section5 $PY exp40_section5.py
 step bound_check $PY exp81_bound_check.py
+step greedy_optimal $PY exp87_greedy_optimal.py
 step numbers $PY exp80_v6_numbers.py
 step unscripted $PY exp85_unscripted.py
+step cost_split $PY exp86_cost_split.py
 
 # Pre-registered problems (Table 5, S-3.7)
 step heldout_frozen $PY -W ignore exp62_heldout.py
@@ -79,6 +81,8 @@ step spacing_released $PY exp34_spacing.py
 step spacing_margin $PY exp34_spacing_margin.py
 step spacing_estimate_released $PY exp35_whyfine.py
 [ "$EIGHT" = 1 ] && step eight_released $PY exp54_eight.py
+# Assessment of a reused setting: reruns the L2 and L5 solvers on ERRBUDGET_JOBS processes
+step reuse_assess env ERRBUDGET_JOBS="$JOBS" $PY exp88_reuse_assess.py
 
 # Tables and figures
 step tables $PY exp70_tables.py
@@ -93,6 +97,7 @@ step fig_pre $PY make_pre_figure.py
 R=../studies/reuse2d1/results/reuse2d1-20261115-1111
 if [ -d "$R/runs" ]; then
     step reuse2d1 $PY ../studies/reuse2d1/analysis/reuse.py --runs "$R/runs" --out "$R/res"
+    step reuse2d1_assess $PY ../studies/reuse2d1/analysis/assess.py --runs "$R/runs" --out "$R/res"
 else
     echo "reuse2d1: raw pack not unpacked; stored summary in studies/reuse2d1/summary/"
 fi
