@@ -97,6 +97,7 @@ step fig_pre $PY make_pre_figure.py
 R=../studies/reuse2d1/results/reuse2d1-20261115-1111
 if [ -d "$R/runs" ]; then
     step reuse2d1 $PY ../studies/reuse2d1/analysis/reuse.py --runs "$R/runs" --out "$R/res"
+    step reuse2d1_assess $PY ../studies/reuse2d1/analysis/assess.py --runs "$R/runs" --out "$R/res"
 else
     echo "reuse2d1: raw pack not unpacked; stored summary in studies/reuse2d1/summary/"
 fi

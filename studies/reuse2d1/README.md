@@ -11,6 +11,9 @@ every member and graded against the references; the search cost gives the paybac
   inflow velocity; `cyl/study.py`: members, lists, runs, tasks.
 - `driver.py`, `slurm/`: one Slurm array element per mesh and member.
 - `analysis/reuse.py`: the analysis on the Mac (needs the errbudget engine of the article).
+- `analysis/assess.py`: the assessment of a reused setting at every member and the searches
+  from every converged start at every member, on the same stored runs. Not part of
+  `PROTOCOL.md`: designed after the results of the study were known.
 
 ## Checked before submission (14 November 2026, local OpenFOAM v2512 in Docker)
 

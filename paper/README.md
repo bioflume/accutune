@@ -111,6 +111,7 @@ The rows that name the revised article give the section numbers of the revision 
 | S-5.6: OpenFOAM v2406, Quantum ESPRESSO 7.6, MPI ranks | `../hamilton/J1_dfg2d1/`, `J3_qe/`, `J4_parallel/` analyses | | `../hamilton/results/j1.txt`, `j3.txt`, `j4.txt` |
 | S-6, Tables S-6.1, S-6.2: reuse across Reynolds numbers | `../studies/reuse2d1/analysis/reuse.py` (reuse2d1, when the raw pack is unpacked) | the raw pack (`../DATA.md`) | `../studies/reuse2d1/summary/reuse2d1-20261115-1111/` |
 | Revised supplement, S-6.2 and Table S-6.1 (`tab_sup_reuse_check.tex`): assessment of a reused setting | `exp88_reuse_assess.py` (reuse_assess) | | `data/reuse_assess.json` |
+| Revised supplement, S-6.1 and S-6.2: on the Reynolds-number study, the searches from every converged start at every member and the assessment of a reused setting (not part of the protocol of the study) | `../studies/reuse2d1/analysis/assess.py` (reuse2d1_assess, when the raw pack is unpacked; about 10 minutes) | the raw pack (`../DATA.md`) | `../studies/reuse2d1/summary/reuse2d1-20261115-1111/assess.txt`, `assess_summary.json` |
 | S-7: the airfoil study | `../studies/airfoil/analysis/stage0.py`, `stage1.py` (airfoil_stage1, when the raw pack is unpacked) | the raw packs (`../DATA.md`) | `../studies/airfoil/summary/` |
 
 "Rebuild only": the script runs a solver and is part of `reproduce.sh`, not of the replay;
