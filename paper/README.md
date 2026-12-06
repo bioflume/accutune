@@ -8,7 +8,7 @@ There are three levels, from cheap to expensive:
 
 | Level | What it does | Needs | Time |
 |---|---|---|---|
-| **Replay** (`replay_all.sh`) | searches the stored runs in `data/` and `../hamilton/results/` with the released program and regenerates every result that needs no solver | Python 3.11, `requirements-article.txt` | about 2–4 hours on two cores, plus about 6.5 CPU-hours for the eight-parameter study (`--no-eight` leaves it out) |
+| **Replay** (`replay_all.sh`) | searches the stored runs in `data/` and `../hamilton/results/` with the released program and regenerates every result that needs no solver | Python 3.11, `requirements-article.txt` | about 2–4 hours on two cores, plus about 1.5 CPU-hours for the assessment of a reused setting, which reruns the L2 and L5 solvers, and about 6.5 CPU-hours for the eight-parameter study (`--no-eight` leaves it out) |
 | **Rebuild** (`reproduce.sh`) | runs the solvers again, rebuilds `data/`, runs the analyses that need a solver, then replays | the replay, plus LAMMPS, GROMACS, ABINIT, OpenFOAM v1912 and Quantum ESPRESSO | about 16 CPU-hours, plus about 40 for the coarser 2D-2 study (`dfg2d2_job/`) |
 | **Cluster studies** | the Hamilton jobs J1–J5 (`../hamilton/`) and the studies of Sections S-6 and S-7 (`../studies/`) | a SLURM cluster with OpenFOAM | days of queue time; see each runbook |
 
@@ -32,6 +32,9 @@ replays is reproduced exactly. Scripts that rerun a solver (the L2 viscosity stu
 exact solutions of L3–L5) can differ from the stored values in the last digits on another
 platform; no rounded number of the article changes.
 
+The rows that name the revised article give the section numbers of the revision of December
+2026; the other rows keep those of v12.
+
 ## Article
 
 | Result | Script (step of `replay_all.sh`) | Reads | Writes |
@@ -50,6 +53,9 @@ platform; no rounded number of the article changes.
 | Section 6.3, PRE (7–30% coverage, 8.6% of searches, 1.84 ε) | `../studies/pre_comparison/` (Section S-4.6) | | `results/summary.json`, `results/tables.md`, `REPORT.md` |
 | Section 6.4: search cost K (40–460, 1,550 on L5, median 112; S 4–8) | Table S-4.2 | | |
 | Section 6.4: reuse across Reynolds numbers | `../studies/reuse2d1/` (Section S-6) | | |
+| Revised article, Sections 3.12 and 5.1: Proposition 2 on 300 synthetic problems (the cheapest acceptable setting returned in about 90% of them from the coarsest setting, about 75% from random ones) | `exp87_greedy_optimal.py` (greedy_optimal) | synthetic problems | `data/greedy_optimal.json` |
+| Revised article, Sections 5.1 and 5.4: the two factors of the cost ratio (1.4 and 1.2), the 11,700 acceptable settings, the cost of assessing a setting | `exp86_cost_split.py` (cost_split) | every case of `cases.py` but the coarser 2D-2 | `data/cost_split.json`, `figures/tab_sup_split.tex` |
+| Revised article, Section 5.4: assessment of a setting that is reused at another member (about 2,000 pairs) | `exp88_reuse_assess.py` (reuse_assess; reruns the L2 and L5 solvers) | | `data/reuse_assess.json`, `figures/tab_sup_reuse_check.tex` |
 | Section 7.1: the GAMG tolerance acts through 100 t/r_c | `exp77_reltol_2d1.py` (reltol_2d1) | `data/dfg_tensor_v12.pkl` | `data/reltol_2d1.json` |
 | Section 7.2: 180 runs, 40 diverged | `../hamilton/J2_dfg2d2/analyse_j2.py` | J2 raw runs | `../hamilton/results/j2.txt` |
 | Section 7.2: 136 misses at two ungraded targets, up to 2.39 times | `exp83_dfg2_traces.py` (dfg2_traces) | `../hamilton/results/j2_tensor.pkl` | `data/dfg2_traces.json`, `figures/dfg2_traces.txt` |
@@ -66,6 +72,7 @@ platform; no rounded number of the article changes.
 | S-1, Tables S-1.1–S-1.3: the specification | `../src/errbudget/_core.py`, `api.py` (the engine as it produced the results) | | |
 | S-1.9: tests of the conditions of Proposition 1 | `exp81_bound_check.py` (bound_check) | synthetic problems | printed |
 | S-1.10: scan of the base safety factor | `exp67_margin_v12.py` (margin) | | printed |
+| Revised supplement, S-1.7 and Table S-1.1 (`tab_sup_split.tex`): test of Proposition 2; the two factors of the cost ratio | `exp87_greedy_optimal.py` (greedy_optimal); `exp86_cost_split.py` (cost_split) | | `data/greedy_optimal.json`; `data/cost_split.json` |
 | S-1.11: the 14 tests | `../tests/test_spec_v121.py` (tests) | | |
 | S-2.1, S-2.2, Tables S-2.1, S-2.2: candidate values and work units | `grids.py:10–38`, `../src/errbudget/problems/`, `qe_silicon.py:38–54`, `abinit_silicon.py:33–53`, `cases.py`, `exp46_dfg_build.py` | | |
 | Fig. S-2.1 | `make_solution_figure.py` (fig_problems) | | `figures/fig0_problems.pdf` |
@@ -103,6 +110,7 @@ platform; no rounded number of the article changes.
 | S-5.5: plane-wave DFT | `exp75_abinit_reference.py`, `exp45_abinit_reference.py` (earlier 30-Ha reference), `exp68_abinit_scf.py` (rebuild only); `exp80_v6_numbers.py`, part 1 | | `data/abinit_reference_v6.json`, `figures/sec83_reference.txt`, `figures/rev3_abinit_scf.txt` |
 | S-5.6: OpenFOAM v2406, Quantum ESPRESSO 7.6, MPI ranks | `../hamilton/J1_dfg2d1/`, `J3_qe/`, `J4_parallel/` analyses | | `../hamilton/results/j1.txt`, `j3.txt`, `j4.txt` |
 | S-6, Tables S-6.1, S-6.2: reuse across Reynolds numbers | `../studies/reuse2d1/analysis/reuse.py` (reuse2d1, when the raw pack is unpacked) | the raw pack (`../DATA.md`) | `../studies/reuse2d1/summary/reuse2d1-20261115-1111/` |
+| Revised supplement, S-6.2 and Table S-6.1 (`tab_sup_reuse_check.tex`): assessment of a reused setting | `exp88_reuse_assess.py` (reuse_assess) | | `data/reuse_assess.json` |
 | S-7: the airfoil study | `../studies/airfoil/analysis/stage0.py`, `stage1.py` (airfoil_stage1, when the raw pack is unpacked) | the raw packs (`../DATA.md`) | `../studies/airfoil/summary/` |
 
 "Rebuild only": the script runs a solver and is part of `reproduce.sh`, not of the replay;
